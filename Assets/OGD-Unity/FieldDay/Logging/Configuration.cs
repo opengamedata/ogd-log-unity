@@ -30,11 +30,13 @@ namespace OGD {
 
         /// <summary>
         /// (Optional) The current branch of the app.
+        /// Sent as condition under schema v1.0.
         /// </summary>
         public string AppBranch;
 
         /// <summary>
-        /// Client log version.
+        /// The version of the app's logging events, sent as log_version.
+        /// Raise it when the app adds, removes or changes events.
         /// </summary>
         public int ClientLogVersion;
 
@@ -48,7 +50,7 @@ namespace OGD {
         /// </summary>
         public const string LogEndpoint =
 #if OGD_TESTING_ENDPOINT
-            "https://ogdlogger.fielddaylab.wisc.edu/logger-testing/log.php";
+            "https://t-main-t---ogd-api-logger-test-3rlcoyes6a-uc.a.run.app/log.php";
 #elif OGD_STAGING_ENDPOINT
             "https://ogd-staging.fielddaylab.wisc.edu/opengamedata-logger/master/log.php";
 #else
