@@ -15,6 +15,7 @@ Unity package for logging with Field Day's OpenGameData servers.
 9. Support for saving events to a local file for validation (2 July 2025)
 10. Local validation file follows JSON formatting (3 July 2025)
 11. Support for "multi" and "multi-nullable" prompt types; Improved performance of validation file; Improved handling of NaN values (13 Nov 2025)
+12. Major update to support OGD Event Standard Schema 1.0; additional improvements to survey assets (11 Dec 2026).
 
 ## Setup
 
