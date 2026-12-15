@@ -255,11 +255,22 @@ You can mirror your OpenGameData events to a secondary endpoint by calling `OGDL
 
 You can record your OpenGameData events to a local file for validation by calling `OGDLog.ConfigureLocalValidation()` during setup. In builds, this file will be stored in the program's persistent data path under `OGD/Validation/[sessionId]/validation.json`. When running the project from the Unity Editor, the path is `Logs/OGD/Validation/[sessionId]/validation.json`. Under schema `1.0`, `player_history`, `game_configuration` and `platform` are sent once per request rather than with each event, so they aren't in this file.
 
-### Testing Endpoint
+### Endpoints
 
-To send your events to the testing endpoint, `https://t-main-t---ogd-api-logger-test-3rlcoyes6a-uc.a.run.app/log.php`, instead of production, add the define `OGD_TESTING_ENDPOINT` to your Scripting Define Symbols.
+By default events go to the production endpoint, `https://logger.api.opengamedata.io/log.php`. No define or code is needed for that — a project on this package version logs to production out of the box.
+
+The endpoint is chosen at compile time from Scripting Define Symbols:
+
+| Define | Endpoint |
+|---|---|
+| *(none)* | `https://logger.api.opengamedata.io/log.php` (production) |
+| `OGD_TESTING_ENDPOINT` | `https://t-main-t---ogd-api-logger-test-3rlcoyes6a-uc.a.run.app/log.php` |
+| `OGD_STAGING_ENDPOINT` | `https://ogd-staging.fielddaylab.wisc.edu/opengamedata-logger/master/log.php` |
+| `OGD_LEGACY_ENDPOINT` | `https://ogdlogger.fielddaylab.wisc.edu/logger/log.php` (retired UW host, schema v0.1 only) |
 
 To check how your events are read without storing them, also add `OGD_ECHO_ENDPOINT`. Events then go to `echo.php` on the same server, which answers with each event as `log.php` would read it, and the answer shows in the console when debug is on. `echo.php` is only on the testing endpoint for now.
+
+A build can also be pointed at an endpoint at runtime with `OGDLog.SetEndpoint(url)`, called during setup before any events are queued. `OGDLog.GetEndpoint()` returns the url currently in use. Unlike `ConfigureMirroring()`, this redirects the primary upload rather than sending a second copy.
 
 ## Debugging
 

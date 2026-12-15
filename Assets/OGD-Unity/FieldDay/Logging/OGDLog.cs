@@ -207,6 +207,7 @@ namespace OGD {
         private OGDLogConsts m_OGDConsts;
         private FirebaseConsts m_FirebaseConsts;
         private SessionConsts m_SessionConsts;
+        private string m_EndpointOverride;
         private string m_MirroringURL;
         private string m_MirroringAppIdOverride;
         private string m_ValidationFilePath;
@@ -623,6 +624,28 @@ namespace OGD {
         }
 
         /// <summary>
+        /// Sends this logger's events to the given endpoint url instead of
+        /// <see cref="OGDLogConsts.LogEndpoint"/>, for the whole session.
+        /// Pass null or an empty string to go back to the compiled-in endpoint.
+        /// Unlike <see cref="ConfigureMirroring"/> this redirects the primary
+        /// upload rather than sending a second copy, so call it during setup,
+        /// before any events are queued.
+        /// </summary>
+        public void SetEndpoint(string endpointUrl) {
+            if (m_EndpointOverride != endpointUrl) {
+                m_EndpointOverride = string.IsNullOrEmpty(endpointUrl) ? null : endpointUrl;
+                RefreshEndpointUris();
+            }
+        }
+
+        /// <summary>
+        /// Returns the endpoint url this logger is currently uploading to.
+        /// </summary>
+        public string GetEndpoint() {
+            return m_EndpointOverride ?? OGDLogConsts.LogEndpoint;
+        }
+
+        /// <summary>
         /// Sets the logger to mirror log output to another endpoint.
         /// </summary>
         public void ConfigureMirroring(string mirrorUrl, string overrideAppId = null) {
@@ -706,7 +729,7 @@ namespace OGD {
         /// </summary>
         [MethodImpl(256)]
         private void RefreshEndpointUris() {
-            m_Endpoint = BuildOGDUrl(m_OGDConsts, m_SessionConsts, m_SchemaVersion, null, null);
+            m_Endpoint = BuildOGDUrl(m_OGDConsts, m_SessionConsts, m_SchemaVersion, m_EndpointOverride, null);
             if (!string.IsNullOrEmpty(m_MirroringURL)) {
                 m_MirrorEndpoint = BuildOGDUrl(m_OGDConsts, m_SessionConsts, m_SchemaVersion, m_MirroringURL, m_MirroringAppIdOverride);
             } else {

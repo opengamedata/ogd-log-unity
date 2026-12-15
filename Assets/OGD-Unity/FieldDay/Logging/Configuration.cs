@@ -1,5 +1,6 @@
 // #define OGD_TESTING_ENDPOINT
 // #define OGD_STAGING_ENDPOINT
+// #define OGD_LEGACY_ENDPOINT
 // #define OGD_ECHO_ENDPOINT
 
 using System;
@@ -47,15 +48,20 @@ namespace OGD {
         public const string LogVersion = "opengamedata";
 
         /// <summary>
-        /// Endpoint base.
+        /// Endpoint base. The production endpoint is the default, so a game adopting
+        /// this package sends to production with no per-project defines.
         /// </summary>
         public const string LogEndpoint =
 #if OGD_TESTING_ENDPOINT
             "https://t-main-t---ogd-api-logger-test-3rlcoyes6a-uc.a.run.app/" + EndpointFile;
 #elif OGD_STAGING_ENDPOINT
             "https://ogd-staging.fielddaylab.wisc.edu/opengamedata-logger/master/" + EndpointFile;
-#else
+#elif OGD_LEGACY_ENDPOINT
+            // Retired UW Apache host. It does not serve schema v1.0, kept only so projects
+            // still logging under schema v0.1 can opt back in to where they used to send.
             "https://ogdlogger.fielddaylab.wisc.edu/logger/" + EndpointFile;
+#else
+            "https://logger.api.opengamedata.io/" + EndpointFile;
 #endif // OGD_TESTING_ENDPOINT
 
         // echo.php answers with how log.php reads each event, without storing anything
