@@ -1,5 +1,5 @@
 // #define OGD_TESTING_ENDPOINT
-// #define OGD_STAGING_ENDPOINT
+// #define OGD_PERMANENT_ENDPOINT
 // #define OGD_ECHO_ENDPOINT
 
 using System;
@@ -52,10 +52,12 @@ namespace OGD {
         public const string LogEndpoint =
 #if OGD_TESTING_ENDPOINT
             "https://t-main-t---ogd-api-logger-test-3rlcoyes6a-uc.a.run.app/" + EndpointFile;
-#elif OGD_STAGING_ENDPOINT
-            "https://ogd-staging.fielddaylab.wisc.edu/opengamedata-logger/master/" + EndpointFile;
+#elif OGD_PERMANENT_ENDPOINT
+            // RISK : GCP says the current routing method used to support this URL is not production ready - there may be speed issues using this.
+            // However, it is guaranteed to be a usable URL for the forseeable future, including in a future where we begin routing through a load balancer
+            "https://logger.api.opengamedata.io" + EndpointFile;
 #else
-            "https://ogdlogger.fielddaylab.wisc.edu/logger/" + EndpointFile;
+            "https://ogd-api-logger-170594862279.us-central1.run.app" + EndpointFile;
 #endif // OGD_TESTING_ENDPOINT
 
         // echo.php answers with how log.php reads each event, without storing anything
